@@ -42,7 +42,7 @@ MIDDLEWARE = [
 ]
 
 
-ROOT_URLCONF = "saint_apartburg.urls"
+ROOT_URLCONF = "core.urls"
 
 
 TEMPLATES = [
@@ -61,17 +61,17 @@ TEMPLATES = [
 ]
 
 
-WSGI_APPLICATION = "saint_apartburg.wsgi.application"
+WSGI_APPLICATION = "core.wsgi.application"
 
 
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": config("POSTGRES_NAME"),
-        "USER": config("POSTGRES_USER"),
-        "PASSWORD": config("POSTGRES_PASSWORD"),
-        "HOST": config("POSTGRES_HOST"),
-        "PORT": config("POSTGRES_PORT"),
+        "NAME": config("POSTGRES_NAME", default="postgres"),
+        "USER": config("POSTGRES_USER", default="postgres"),
+        "PASSWORD": config("POSTGRES_PASSWORD", default="postgres"),
+        "HOST": config("POSTGRES_HOST", default="localhost"),
+        "PORT": config("POSTGRES_PORT", default="5432"),
     }
 }
 
