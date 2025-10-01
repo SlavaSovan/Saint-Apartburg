@@ -1,4 +1,6 @@
 import django_filters
+from django.db.models import Q
+
 from .models import Property, District, BuildingType, LayoutType
 
 
@@ -6,6 +8,7 @@ class PropertyFilter(django_filters.FilterSet):
 
     class Meta:
         model = Property
+        fields = []
 
     min_price = django_filters.NumberFilter(
         field_name="price", lookup_expr="gte", label="Цена от"
@@ -54,9 +57,32 @@ class PropertyFilter(django_filters.FilterSet):
         ("area", "Площадь по возрастанию"),
         ("-area", "Площадь по убыванию"),
     ]
-
     ordering = django_filters.OrderingFilter(
         choices=SORT_CHOICES,
         label="Сортировка",
         empty_label="По умолчанию",
     )
+
+    BOOLEAN_CHOICES = [
+        ("", "Все"),
+        ("True", "Первичное"),
+        ("False", "Вторичное"),
+    ]
+    primary = django_filters.ChoiceFilter(
+        choices=BOOLEAN_CHOICES, method="filter_primary", label="Тип жилья"
+    )
+
+    q = django_filters.CharFilter(method="filter_search", label="Поиск")
+
+    def filter_primary(self, queryset, name, value):
+        if value == "true":
+            return queryset.filter(primary=True)
+        elif value == "false":
+            return queryset.filter(primary=False)
+        else:
+            return queryset
+
+    def filter_search(self, queryset, name, value):
+        return queryset.filter(
+            Q(title__icontains=value) | Q(description__icontains=value)
+        )

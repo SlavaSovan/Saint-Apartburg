@@ -61,6 +61,7 @@ class PropertyStatus(models.Model):
 class Property(models.Model):
 
     property_id = models.AutoField(primary_key=True)
+    title = models.CharField(max_length=100, verbose_name="Заголовок объявления")
     district_id = models.ForeignKey(
         District,
         related_name="properties",
@@ -91,6 +92,13 @@ class Property(models.Model):
     total_floors = models.IntegerField(verbose_name="Всего этажей")
     primary = models.BooleanField(verbose_name="Первичное", default=True)
     description = models.TextField(blank=True, null=True, verbose_name="Описание")
+    status_id = models.ForeignKey(
+        PropertyStatus,
+        related_name="properties",
+        null=True,
+        on_delete=models.SET_NULL,
+        verbose_name="Статус",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
