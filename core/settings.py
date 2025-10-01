@@ -23,12 +23,16 @@ DJANGO_APPS = [
     "django.contrib.staticfiles",
 ]
 
+INSTALLED_APPS = [
+    "django_filters",
+]
+
 LOCAL_APPS = [
     "apps.main",
     "apps.reviews",
 ]
 
-INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS
+INSTALLED_APPS = DJANGO_APPS + INSTALLED_APPS + LOCAL_APPS
 
 
 MIDDLEWARE = [
