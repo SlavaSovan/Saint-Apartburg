@@ -27,7 +27,7 @@ class BuildingType(models.Model):
         verbose_name_plural = "Типы зданий"
 
     def __str__(self):
-        return self.name
+        return self.building_type
 
 
 class LayoutType(models.Model):
@@ -42,7 +42,7 @@ class LayoutType(models.Model):
         verbose_name_plural = "Типы планировок"
 
     def __str__(self):
-        return self.name
+        return self.layout_type
 
 
 class PropertyStatus(models.Model):
@@ -55,14 +55,14 @@ class PropertyStatus(models.Model):
         verbose_name_plural = "Статусы объектов"
 
     def __str__(self):
-        return self.name
+        return self.status
 
 
 class Property(models.Model):
 
     property_id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=100, verbose_name="Заголовок объявления")
-    district_id = models.ForeignKey(
+    district = models.ForeignKey(
         District,
         related_name="properties",
         null=True,
@@ -73,14 +73,14 @@ class Property(models.Model):
     house_number = models.CharField(max_length=20, verbose_name="Номер дома")
     apart_number = models.IntegerField(verbose_name="Номер квартиры")
     price = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="Цена")
-    building_type_id = models.ForeignKey(
+    building_type = models.ForeignKey(
         BuildingType,
         related_name="proprties",
         null=True,
         on_delete=models.SET_NULL,
         verbose_name="Тип здания",
     )
-    layout_type_id = models.ForeignKey(
+    layout_type = models.ForeignKey(
         LayoutType,
         related_name="properties",
         null=True,
@@ -92,7 +92,7 @@ class Property(models.Model):
     total_floors = models.IntegerField(verbose_name="Всего этажей")
     primary = models.BooleanField(verbose_name="Первичное", default=True)
     description = models.TextField(blank=True, null=True, verbose_name="Описание")
-    status_id = models.ForeignKey(
+    status = models.ForeignKey(
         PropertyStatus,
         related_name="properties",
         null=True,
@@ -111,7 +111,7 @@ class Property(models.Model):
         ]
 
     def __str__(self):
-        return self.name
+        return self.title
 
     def get_absolute_url(self):
         return reverse("main:property_detail", args=[self.pk])
@@ -119,7 +119,7 @@ class Property(models.Model):
 
 class PropertyImage(models.Model):
     image_id = models.AutoField(primary_key=True)
-    property_id = models.ForeignKey(
+    property = models.ForeignKey(
         Property,
         related_name="images",
         on_delete=models.CASCADE,
@@ -143,7 +143,7 @@ class PropertyImage(models.Model):
 
 class PropertyDocument(models.Model):
     document_id = models.AutoField(primary_key=True)
-    property_id = models.ForeignKey(
+    property = models.ForeignKey(
         Property,
         related_name="documents",
         on_delete=models.CASCADE,

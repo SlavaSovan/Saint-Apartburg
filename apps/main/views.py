@@ -4,17 +4,21 @@ from .filters import PropertyFilter
 
 
 def home_page(request):
-    active_status = PropertyStatus.objects.get(status="active")
-    latest_properties = (
-        Property.objects.filter(status_id=active_status)
-        .select_related(
-            "district_id",
-            "building_type_id",
-            "layout_type_id",
-            "status_id",
+    try:
+        active_status = PropertyStatus.objects.get(status="active")
+        latest_properties = (
+            Property.objects.filter(status_id=active_status)
+            .select_related(
+                "district_id",
+                "building_type_id",
+                "layout_type_id",
+                "status_id",
+            )
+            .prefetch_related("images")
+            .order_by("-created_at")[:6]
         )
-        .order_by("-created_at")[:6]
-    )
+    except PropertyStatus.DoesNotExist:
+        latest_properties = Property.objects.none()
 
     context = {"latest_properties": latest_properties}
     return render(request, "main/index/index.html", context)
