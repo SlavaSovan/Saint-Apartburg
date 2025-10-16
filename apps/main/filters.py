@@ -1,5 +1,6 @@
 import django_filters
 from django.db.models import Q
+from django import forms
 
 from .models import Property, District, BuildingType, LayoutType
 
@@ -19,20 +20,20 @@ class PropertyFilter(django_filters.FilterSet):
 
     district = django_filters.ModelMultipleChoiceFilter(
         queryset=District.objects.all(),
-        empty_label="Все районы",
         label="Район",
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "checkbox-select"}),
     )
 
     building_type = django_filters.ModelMultipleChoiceFilter(
         queryset=BuildingType.objects.all(),
-        empty_label="Все типы зданий",
         label="Тип здания",
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "checkbox-select"}),
     )
 
     layout_type = django_filters.ModelMultipleChoiceFilter(
         queryset=LayoutType.objects.all(),
-        empty_label="Все типы планировок",
         label="Тип планировки",
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "checkbox-select"}),
     )
 
     area_min = django_filters.NumberFilter(
@@ -64,9 +65,8 @@ class PropertyFilter(django_filters.FilterSet):
     )
 
     BOOLEAN_CHOICES = [
-        ("", "Все"),
-        ("True", "Первичное"),
-        ("False", "Вторичное"),
+        ("true", "Первичное"),
+        ("false", "Вторичное"),
     ]
     primary = django_filters.ChoiceFilter(
         choices=BOOLEAN_CHOICES, method="filter_primary", label="Тип жилья"

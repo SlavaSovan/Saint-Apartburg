@@ -1,0 +1,122 @@
+{% extends 'main/base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Каталог недвижимости{% endblock title %}
+
+{% block content %}
+<div class="llist d-flex">
+    <div class="sidebar">
+        <div class="filter-header">
+            <h3>Фильтры</h3>
+        </div>
+        <div class="filter-body mt-2">
+            <form method="get">                
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.ordering.label }}</label>
+                    {{ filter.form.ordering|add_class:"form-select" }}
+                </div>
+
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.min_price.label }}</label>
+                    {{ filter.form.min_price|add_class:"form-control" }}
+                </div>
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.max_price.label }}</label>
+                    {{ filter.form.max_price|add_class:"form-control" }}
+                </div>
+
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.primary.label }}</label>
+                    {{ filter.form.primary|add_class:"form-select" }}
+                </div>
+
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.district.label }}</label>
+                    {{ filter.form.district }}
+                </div>
+
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.building_type.label }}</label>
+                    {{ filter.form.building_type }}
+                </div>
+
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.layout_type.label }}</label>
+                    {{ filter.form.layout_type }}
+                </div>
+                
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.area_min.label }}</label>
+                    {{ filter.form.area_min|add_class:"form-control" }}
+                </div>
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.area_max.label }}</label>
+                    {{ filter.form.area_max|add_class:"form-control" }}
+                </div>
+                
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.floor_min.label }}</label>
+                    {{ filter.form.floor_min|add_class:"form-control" }}
+                </div>
+                <div class="filter-item">
+                    <label class="form-label">{{ filter.form.floor_max.label }}</label>
+                    {{ filter.form.floor_max|add_class:"form-control" }}
+                </div>
+                <div class="filter-applying row">
+                    <button type="submit" class="filter-btn">Применить</button>
+                    <a href="{% url 'main:property_list' %}" class="filter-btn">Сбросить</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="main">
+        <form method="get" class="main-search">
+            {{ filter.form.q|add_class:"search-control"|attr:"placeholder:Поиск" }}
+            <button type="submit" class="filter-btn">Найти</button>
+
+            {% for key, value_list in request.GET.lists %}
+                {% for value in value_list %}
+                    {% if key != 'q' and key != 'page' %}
+                        <input type="hidden" name="{{ key }}" value="{{ value }}">
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </form>
+        <p class="text-muted">Найдено: {{ properties.count }}</p>
+        <div class="property-list">
+            <div class="items">
+                {% for property in properties %}
+                    <div class="item">
+                        <a href="{{ property.get_absolute_url }}" class="home-card d-flex flex-column align-items-center text-center">
+                            {% with property.images.first as first_image %}
+                                <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" class="card-img" alt="">
+                            {% endwith %}
+                            
+                            <h5 class="title-card">{{ property.title|truncatechars:45 }}</h5>
+                            <p class="price">{{ property.price }} ₽</p>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <ul class="pagination">
+            <li class="{% if not property.has_previous %}disabled{% endif %}">
+                <a href="{% if property.has_previous %}?page={{ property.previous_page_number }}{% endif %}">Предыдущая</a>
+            </li>
+            {% for page in property.pagination.page_range %}
+                {% if page >= property.number|add:-2 and page <= property.number|add:2 %}
+                    <li>
+                        <a href="?page={{ page }}" class="{% if property.number == page %}disabled{% endif %}">{{ page }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            <li class="{% if not property.has_next %}disabled{% endif %}">
+                <a href="{% if property.has_next %}?page={{ property.next_page_number }}{% endif %}">Следующая</a>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock content %}

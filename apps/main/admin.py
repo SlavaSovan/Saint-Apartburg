@@ -43,7 +43,7 @@ class PropertyDocumentInline(admin.TabularInline):
     model = PropertyDocument
     extra = 1
     max_num = 16
-    fields = ("path", "caption")
+    fields = ("document", "caption")
     verbose_name = "Документ"
     verbose_name_plural = "Документы"
 
@@ -68,18 +68,18 @@ class PropertyAdmin(admin.ModelAdmin):
     fieldsets = (
         (
             "Основная информация",
-            {"fields": ("title", "description", "price", "status_id")},
+            {"fields": ("title", "description", "price", "status")},
         ),
         (
             "Адрес",
-            {"fields": ("district_id", "street", "house_number", "apart_number")},
+            {"fields": ("district", "street", "house_number", "apart_number")},
         ),
         (
             "Характеристики",
             {
                 "fields": (
-                    "building_type_id",
-                    "layout_type_id",
+                    "building_type",
+                    "layout_type",
                     "area",
                     "floor",
                     "total_floors",

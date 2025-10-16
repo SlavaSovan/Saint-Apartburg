@@ -7,23 +7,56 @@
 
 {% block content %}
 <section class="home d-flex flex-column">
+    <div class="about">
+        <h2>Санкт-Квартирбург</h2>
+        <h3>Ваш надежный партнер на рынке недвижимости Санкт-Петербурга</h3>
+        <h4>О нас</h4>
+        <div>
+            <p>
+                "Санкт-Квартибург" — ведущее агентство недвижимости, которое уже более 5 лет успешно помогает петербуржцам 
+                и гостям города находить идеальное жилье в Северной столице. Мы превратили сложный процесс покупки и продажи 
+                недвижимости в комфортное и безопасное путешествие к вашему новому дому.
+            </p>
+            <p>
+                За годы работы мы помогли:
+            </p>
+            <ul>
+                <li>5,000+ семьям обрести новый дом</li>
+                <li>Провели сделок на сумму свыше 15 млрд рублей</li>
+                <li>Получили 98% положительных отзывов</li>
+                <li>Стали лауреатами премии "Лучшее агентство недвижимости СПб-2024"</li>
+            </ul>
+        </div>
+        
+        <h4>Наша философия</h4>
+        <p>
+            Мы убеждены, что квартира — это не просто квадратные метры, а место, где рождаются воспоминания, строятся 
+            планы и создается уют. Поэтому в основе нашей работы лежит глубокое понимание потребностей каждого клиента 
+            и индивидуальный подход к решению самых сложных задач.
+        </p>
+        <p>
+            Мы стремимся сделать рынок недвижимости Санкт-Петербурга более прозрачным, цивилизованным и 
+            клиентоориентированным. Каждая проданная или купленная через нас квартира — это не просто сделка, а новый 
+            этап в жизни человека, и мы гордимся тем, что помогаем этим этапам быть счастливыми.
+        </p>
+    </div>
     <div class="home-title d-flex flex-column align-items-center">
-        <a href="{% url "main:property_list" %}" class="home-btn mt-4">Все квартиры</a>
+        <a href="{% url "main:property_list" %}" class="home-btn">Все объявления</a>
     </div>
     <div class="home-recomendation">
         <div class="rec-title mb-4">
-            <h3><span>Новые квартиры</span></h3>
+            <h3><span>Новые объявления</span></h3>
         </div>
     </div>
     <div class="home-cards d-flex gap-4">
         {% for property in latest_properties %}
             <a href="{{ property.get_absolute_url }}" class="home-card d-flex flex-column align-items-center text-center">
                 {% with property.images.first as first_image %}
-                    <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" class="card-img" alt="">
+                    <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" class="card-img" alt="{{ first_image.caption }}">
                 {% endwith %}
                 
-                <h5 class="title-card">{{ property.title }}</h5>
-                <p class="price">{{ title.price }} ₽</p>
+                <h5 class="title-card">{{ property.title|truncatechars:45 }}</h5>
+                <p class="price">{{ property.price }} ₽</p>
             </a>
         {% endfor %}
     </div>

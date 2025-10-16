@@ -1,0 +1,121 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ property.title }}
+{% endblock title %}
+
+{% block content %}
+    <div class="detail-property d-flex">
+        <div class="detail-img">
+            {% if property.images.all %}
+                {% for image in property.images.all %}
+                    <img class="detail-image" src="{{ image.path.url }}" alt="{{ image.caption }}" style="display: none" data-index="{{ forloop.counter0 }}">
+                {% endfor %}
+            {% else %}
+                <img src="{% static 'img/noimage.png' %}" alt="no image">
+            {% endif %}
+            <div class="image-nav">
+                <button class="prev-btn">&lsaquo;</button>
+                <button class="next-btn">&rsaquo;</button>
+            </div>
+        </div>
+        <script>
+            const images = document.querySelectorAll('.detail-image');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentIndex = 0;
+
+            images[currentIndex].style.display = 'block'
+
+            if (images.length === 1) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+            } else {
+                prevBtn.addEventListener("click", () => {
+                    images[currentIndex].style.display = 'none';
+                    currentIndex = (currentIndex - 1 + images.length) % images.length;
+                    images[currentIndex].style.display = 'block'
+                })
+                nextBtn.addEventListener("click", () => {
+                    images[currentIndex].style.display = 'none';
+                    currentIndex = (currentIndex + 1) % images.length;
+                    images[currentIndex].style.display = 'block'
+                })
+            }
+        </script>
+        <div class="detail-info">
+            <h3>{{ property.title }}</h3>
+
+            <div class="detail-price">{{ property.price }} ₽</div>
+
+            <div class="info-item">
+                <h5>Характеристики:</h5>
+            </div>
+
+            <div class="info-item">
+                <p>Адрес: {{ property.street }}, д. {{ property.house_number }}{% if property.district %}, район {{ property.district }}{% endif %}</p>
+            </div>
+
+            <div class="info-item">
+                <p>Площадь: {{ property.area }} м²</p>
+            </div>
+
+            {% if property.layout_type %}
+                <div class="info-item">
+                    <p>Планировка: {{ property.layout_type }}</p>
+                </div>
+            {% endif %}
+
+            <div class="info-item">
+                <p>Этаж: {{ property.floor}}/{{ property.total_floors}}</p>
+            </div>
+
+            <div class="info-item">
+                <p>Тип жилья: {% if property.primary %}Первичное{% else %}Вторичное{% endif %}</p>
+            </div>
+
+            {% if property.building_type %}
+                <div class="info-item">
+                    <p>Тип здания: {{ property.building_type }}</p>
+                </div>
+            {% endif %}
+
+            {% if property.description %}
+                <div class="info-item">
+                    <h5>Описание:</h5>
+                    <p>{{ property.description|linebreaks }}</p>
+                </div>
+            {% endif %}
+    
+            {% if property.documents.all %}
+                <div class="info-item">
+                    <h5>Прилагаемые документы:</h5>
+                    <div class="document-items">
+                        {% for document in property.documents.all %}
+                            <a href="{{ document.document.url }}" target="_blank">> {{ document.caption }}</a></li>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="detail-buttons">
+                <a href="#" class="detail-btn mt-4">Забронировать</a>
+                <a href="#" class="detail-btn mt-4">Записаться на просмотр</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-cards d-flex gap-4">
+        {% for property in similar_properties %}
+            <a href="{{ property.get_absolute_url }}" class="home-card d-flex flex-column align-items-center text-center">
+                {% with property.images.first as first_image %}
+                    <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" class="card-img" alt="">
+                {% endwith %}
+                
+                <h5 class="title-card">{{ property.title|truncatechars:45 }}</h5>
+                <p class="price">{{ property.price }} ₽</p>
+            </a>
+        {% endfor %}
+    </div>
+{% endblock content %}

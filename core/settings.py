@@ -25,6 +25,7 @@ DJANGO_APPS = [
 
 INSTALLED_APPS = [
     "django_filters",
+    "widget_tweaks",
 ]
 
 LOCAL_APPS = [
