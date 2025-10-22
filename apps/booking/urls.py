@@ -1,0 +1,89 @@
+from django.urls import path
+
+from . import views_realtor
+from . import views
+
+app_name = "bookings"
+
+urlpatterns = [
+    path(
+        "booking/<int:property_id>/",
+        views.create_booking,
+        name="create_booking",
+    ),
+    path(
+        "viewing/<int:property_id>/",
+        views.create_viewing,
+        name="create_viewing",
+    ),
+    path(
+        "favourite/<int:property_id>/",
+        views.toggle_favourite,
+        name="toggle_favourite",
+    ),
+    path(
+        "my-activities/",
+        views.my_bookings,
+        name="my_activities",
+    ),
+    path(
+        "realtor/dashboard/",
+        views_realtor.realtor_dashboard,
+        name="realtor_dashboard",
+    ),
+    path(
+        "realtor/properties/",
+        views_realtor.realtor_properties,
+        name="realtor_properties",
+    ),
+    path(
+        "realtor/properties/create/",
+        views_realtor.realtor_property_create,
+        name="realtor_property_create",
+    ),
+    path(
+        "realtor/properties/<int:property_id>/edit/",
+        views_realtor.realtor_property_edit,
+        name="realtor_property_edit",
+    ),
+    path(
+        "realtor/bookings/",
+        views_realtor.realtor_bookings,
+        name="realtor_bookings",
+    ),
+    path(
+        "realtor/bookings/<int:booking_id>/update/",
+        views_realtor.realtor_booking_update,
+        name="realtor_booking_update",
+    ),
+    path(
+        "realtor/viewings/",
+        views_realtor.realtor_viewings,
+        name="realtor_viewings",
+    ),
+    path(
+        "realtor/viewings/<int:viewing_id>/update/",
+        views_realtor.realtor_viewing_update,
+        name="realtor_viewing_update",
+    ),
+    path(
+        "realtor/slots/",
+        views_realtor.realtor_slots,
+        name="realtor_slots",
+    ),
+    path(
+        "realtor/slots/create/",
+        views_realtor.create_viewing_slot,
+        name="create_slot",
+    ),
+    path(
+        "realtor/slots/bulk-create/",
+        views_realtor.create_bulk_slots,
+        name="create_bulk_slots",
+    ),
+    path(
+        "realtor/slots/<int:slot_id>/toggle/",
+        views_realtor.toggle_slot_availability,
+        name="toggle_slot",
+    ),
+]

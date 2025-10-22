@@ -79,6 +79,10 @@ h5 {
     height: 70px;
 }
 
+.dropdown-toggle {
+    border: none !important;
+}
+
 .footer {
     background-color: #fff;
     box-shadow: var(--box-shadow-footer);
@@ -254,6 +258,10 @@ h5 {
 
 .home-card:hover {
     border: 1px solid #000;
+}
+
+.with-status {
+    height: 350px;
 }
 
 .title-card {
@@ -552,6 +560,42 @@ input[type="checkbox"]:checked {
     border: 1px solid #000;
 }
 
+/* --------------------------------------------------------- */
+
+.btn-2 {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 40px;
+    border: 1px solid #00000027;
+    border-radius: 5px;
+    transition: all 0.5s ease;
+    z-index: 2;
+}
+
+.btn-2:hover {
+    border: 1px solid #000;
+}
+
+.alert {
+    border: 1px solid #00000027 !important;
+}
+
+.avatar {
+    display: flex;
+    justify-content: center;
+    height: 300px;
+}
+
+.img-fluid-avatar {
+    object-fit: cover;
+
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+}
 
 .cart-btn {
     width: 180px;

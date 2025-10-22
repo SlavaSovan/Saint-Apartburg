@@ -43,22 +43,24 @@
     <div class="home-title d-flex flex-column align-items-center">
         <a href="{% url "main:property_list" %}" class="home-btn">Все объявления</a>
     </div>
-    <div class="home-recomendation">
-        <div class="rec-title mb-4">
-            <h3><span>Новые объявления</span></h3>
+    {% if latest_properties %}
+        <div class="home-recomendation">
+            <div class="rec-title mb-4">
+                <h3><span>Новые объявления</span></h3>
+            </div>
         </div>
-    </div>
-    <div class="home-cards d-flex gap-4">
-        {% for property in latest_properties %}
-            <a href="{{ property.get_absolute_url }}" class="home-card d-flex flex-column align-items-center text-center">
-                {% with property.images.first as first_image %}
-                    <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" class="card-img" alt="{{ first_image.caption }}">
-                {% endwith %}
-                
-                <h5 class="title-card">{{ property.title|truncatechars:45 }}</h5>
-                <p class="price">{{ property.price }} ₽</p>
-            </a>
-        {% endfor %}
-    </div>
+        <div class="home-cards d-flex gap-4">
+            {% for property in latest_properties %}
+                <a href="{{ property.get_absolute_url }}" class="home-card d-flex flex-column align-items-center text-center">
+                    {% with property.images.first as first_image %}
+                        <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" class="card-img" alt="{{ first_image.caption }}">
+                    {% endwith %}
+                    
+                    <h5 class="title-card">{{ property.title|truncatechars:45 }}</h5>
+                    <p class="price">{{ property.price }} ₽</p>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
 </section>
 {% endblock content %}

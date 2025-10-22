@@ -1,0 +1,163 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Мои активности{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Мои активности</h2>
+
+    <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings" type="button" role="tab">
+                Бронирования
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="viewings-tab" data-bs-toggle="tab" data-bs-target="#viewings" type="button" role="tab">
+                Записи на просмотр
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="favourites-tab" data-bs-toggle="tab" data-bs-target="#favourites" type="button" role="tab">
+                Избранное
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="myTabContent">
+
+        <div class="tab-pane fade show active" id="bookings" role="tabpanel">
+            {% if bookings %}
+                <div class="row">
+                    {% for booking in bookings %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card" style="max-width: 400px;">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">
+                                        <a href="{% url 'main:property_detail' booking.property.property_id %}">
+                                            {{ booking.property.title }}
+                                        </a>
+                                    </h5>
+                                    <p class="card-text">
+                                        <strong>Период брони:</strong><br>
+                                        {{ booking.start_date|date:"d.m.Y H:i" }} - {{ booking.end_date|date:"d.m.Y H:i" }}
+                                    </p>
+                                    <p class="card-text">
+                                        <strong>Статус:</strong>
+                                        <span class="badge {% if booking.status.name == 'confirmed' %}bg-success{% elif booking.status.name == 'pending' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                            {{ booking.status.name }}
+                                        </span>
+                                    </p>
+                                    <p class="card-text">
+                                        <small class="text-muted">Создано: {{ booking.created_at|date:"d.m.Y H:i" }}</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert">
+                    У вас пока нет бронирований.
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="tab-pane fade" id="viewings" role="tabpanel">
+            {% if viewings %}
+                <div class="row">
+                    {% for viewing in viewings %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card" style="max-width: 400px;">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <a href="{% url 'main:property_detail' viewing.property.property_id %}">
+                                            {{ viewing.property.title }}
+                                        </a>
+                                    </h5>
+                                    <p class="card-text">
+                                        <strong>Время просмотра:</strong><br>
+                                        {{ viewing.viewing_slot.start_time|date:"d.m.Y H:i" }}
+                                    </p>
+                                    <p class="card-text">
+                                        <strong>Статус:</strong>
+                                        <span class="badge {% if viewing.status.name == 'confirmed' %}bg-success{% elif viewing.status.name == 'pending' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                            {{ viewing.status.name }}
+                                        </span>
+                                    </p>
+                                    {% if viewing.notes %}
+                                        <p class="card-text">
+                                            <strong>Примечания:</strong> {{ viewing.notes }}
+                                        </p>
+                                    {% endif %}
+                                    <p class="card-text">
+                                        <small class="text-muted">Записано: {{ viewing.created_at|date:"d.m.Y H:i" }}</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert">
+                    У вас пока нет записей на просмотр.
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="tab-pane fade" id="favourites" role="tabpanel">
+            {% if favourites %}
+                <div class="row">
+                    {% for favourite in favourites %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card" style="max-width: 400px;">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            {% with favourite.property.images.first as first_image %}
+                                                <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" 
+                                                     class="img-fluid rounded" alt="{{ favourite.property.title }}">
+                                            {% endwith %}
+                                        </div>
+                                        <div class="col-8">
+                                            <h5 class="card-title">
+                                                <a href="{% url 'main:property_detail' favourite.property.property_id %}">
+                                                    {{ favourite.property.title }}
+                                                </a>
+                                            </h5>
+                                            <p class="card-text h5">{{ favourite.property.price }} ₽</p>
+                                            <a href="{% url 'bookings:toggle_favourite' favourite.property.property_id %}" 
+                                               class="btn btn-outline-danger btn-sm">
+                                                Удалить из избранного
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert">
+                    У вас пока нет объектов в избранном.
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var triggerTabList = [].slice.call(document.querySelectorAll('#myTab button'))
+    triggerTabList.forEach(function (triggerEl) {
+        var tabTrigger = new bootstrap.Tab(triggerEl)
+        triggerEl.addEventListener('click', function (event) {
+            event.preventDefault()
+            tabTrigger.show()
+        })
+    })
+});
+</script>
+{% endblock %}

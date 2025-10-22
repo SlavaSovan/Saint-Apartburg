@@ -87,6 +87,7 @@ class PropertyAdmin(admin.ModelAdmin):
                 )
             },
         ),
+        ("Ответственный", {"fields": ("realtor",)}),
         ("Даты", {"fields": ("created_at",), "classes": ("collapse",)}),
     )
 

@@ -93,15 +93,18 @@
                     <h5>Прилагаемые документы:</h5>
                     <div class="document-items">
                         {% for document in property.documents.all %}
-                            <a href="{{ document.document.url }}" target="_blank">> {{ document.caption }}</a></li>
+                            <a href="{{ document.document.url }}" target="_blank">> {% if document.caption %}{{ document.caption }}{% else %}Документ{% endif %}</a></li>
                         {% endfor %}
                     </div>
                 </div>
             {% endif %}
 
             <div class="detail-buttons">
-                <a href="#" class="detail-btn mt-4">Забронировать</a>
-                <a href="#" class="detail-btn mt-4">Записаться на просмотр</a>
+                <a href="{% url 'bookings:create_booking' property.property_id %}" class="detail-btn mt-4">Забронировать</a>
+                <a href="{% url 'bookings:create_viewing' property.property_id %}" class="detail-btn mt-4">Записаться на просмотр</a>
+                <a href="{% url 'bookings:toggle_favourite' property.property_id %}" class="detail-btn mt-4">
+                    {% if user.is_authenticated and property in user.favourite_set.all %}Убрать из избранного{% else %}В избранное{% endif %}
+                </a>
             </div>
         </div>
     </div>

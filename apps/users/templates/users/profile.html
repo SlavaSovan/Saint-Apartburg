@@ -1,0 +1,88 @@
+{% extends "main/base.html" %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Редактирование профиля</h3>
+                </div>
+                <div class="card-body">
+                    <div class="avatar">
+                        {% if user.image %}
+                            <img src="{{ user.image.url }}" alt="Avatar" class="img-fluid-avatar" id="avatar-preview">
+                        {% else %}
+                            <img src="{% static 'img/noimage.png' %}" alt="Avatar" class="img-fluid-avatar" id="avatar-preview">
+                        {% endif %}
+                    </div>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-3 mt-3">
+                            <div class="file-upload-section mb-2">
+                                {{ form.image|add_class:"w-auto" }}
+                            </div>
+                            
+                            {% if form.instance.image and form.instance.image.url %}
+                                <div class="current-image mb-3 d-flex">
+                                    <input type="checkbox" name="delete_image" id="delete_image" class="form-select w-auto mt-2">
+                                    <label for="delete_image" class="text-danger ms-2">Удалить изображение</label>
+                                </div>
+                            {% endif %}
+                        
+                            {% if form.image.errors %}
+                                <div class="text-danger mt-1 small">{{ form.image.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        {% for field in form %}
+                            {% if field.name != 'image' and field.name != 'delete_image' %}
+                                <div class="mb-3">
+                                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.errors %}
+                                        <div class="text-danger">{{ field.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                        <div>
+                            <button type="submit" class="home-btn w-100 mb-2">Сохранить изменения</button>
+                            <a href="{% url 'main:home_page' %}" class="home-btn w-100">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function deleteImage() {
+        const deleteCheckbox = document.getElementById('image-clear-id');
+        const currentImage = document.querySelector('.current-image');
+        const fileInput = document.querySelector('input[type="file"]');
+        
+        // Активируем чекбокс удаления
+        deleteCheckbox.checked = true;
+        
+        // Очищаем поле файла
+        if (fileInput) {
+            fileInput.value = '';
+        }
+        
+        // Скрываем текущее изображение
+        if (currentImage) {
+            currentImage.style.display = 'none';
+        }
+        
+        // Показываем сообщение
+        alert('Изображение будет удалено после сохранения');
+    }
+    </script>
+{% endblock %}

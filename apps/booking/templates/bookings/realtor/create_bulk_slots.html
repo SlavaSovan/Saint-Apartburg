@@ -1,0 +1,48 @@
+{% extends "main/base.html" %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Массовое создание слотов - Риелтор{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Массовое создание слотов для просмотра</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-2">
+                            <label class="form-label">{{ form.property.label }}</label>
+                            {{ form.property|add_class:"form-select" }}
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">{{ form.start_date.label }}</label>
+                            {{ form.start_date|add_class:"form-control" }}
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">{{ form.end_date.label }}</label>
+                            {{ form.end_date|add_class:"form-control" }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.time_slots.label }}</label>
+                            {{ form.time_slots|add_class:"time-slots" }}
+                        </div>
+                        
+                        <div>
+                            <button type="submit" class="home-btn w-100 mb-2">Создать слоты</button>
+                            <a href="{% url 'bookings:realtor_slots' %}" class="home-btn w-100">Назад к списку</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

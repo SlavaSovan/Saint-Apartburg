@@ -103,18 +103,18 @@
         </div>
 
         <ul class="pagination">
-            <li class="{% if not property.has_previous %}disabled{% endif %}">
-                <a href="{% if property.has_previous %}?page={{ property.previous_page_number }}{% endif %}">Предыдущая</a>
+            <li class="{% if not properties.has_previous %}disabled{% endif %}">
+                <a href="{% if properties.has_previous %}?page={{ properties.previous_page_number }}{% endif %}">Предыдущая</a>
             </li>
-            {% for page in property.pagination.page_range %}
-                {% if page >= property.number|add:-2 and page <= property.number|add:2 %}
+            {% for page in properties.pagination.page_range %}
+                {% if page >= properties.number|add:-2 and page <= properties.number|add:2 %}
                     <li>
-                        <a href="?page={{ page }}" class="{% if property.number == page %}disabled{% endif %}">{{ page }}</a>
+                        <a href="?page={{ page }}" class="{% if properties.number == page %}disabled{% endif %}">{{ page }}</a>
                     </li>
                 {% endif %}
             {% endfor %}
-            <li class="{% if not property.has_next %}disabled{% endif %}">
-                <a href="{% if property.has_next %}?page={{ property.next_page_number }}{% endif %}">Следующая</a>
+            <li class="{% if not properties.has_next %}disabled{% endif %}">
+                <a href="{% if properties.has_next %}?page={{ properties.next_page_number }}{% endif %}">Следующая</a>
             </li>
         </ul>
     </div>

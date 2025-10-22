@@ -31,6 +31,8 @@ INSTALLED_APPS = [
 LOCAL_APPS = [
     "apps.main",
     "apps.reviews",
+    "apps.users",
+    "apps.booking",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + INSTALLED_APPS + LOCAL_APPS
@@ -44,6 +46,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apps.main.middleware.ClearMessagesMiddleware",
 ]
 
 
@@ -96,6 +99,12 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+AUTH_USER_MODEL = "users.Administrator"
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+    "apps.users.backends.CustomUserBackend",
+]
 
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "Europe/Moscow"

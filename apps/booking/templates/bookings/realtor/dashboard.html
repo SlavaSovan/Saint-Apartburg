@@ -1,0 +1,104 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Дашборд риелтора{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-4">
+    <div class="d-flex justify-content-center mb-2">
+        <h2>Дашборд риелтора</h2>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h4>{{ stats.total_properties }}</h4>
+                    <p>Мои объекты</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h4>{{ stats.active_properties }}</h4>
+                    <p>Активные объекты</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h4>{{ stats.pending_bookings }}</h4>
+                    <p>Ожидают подтверждения</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h4>{{ stats.available_slots }}</h4>
+                    <p>Свободные слоты</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Последние бронирования</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_bookings %}
+                        {% for booking in recent_bookings %}
+                            <div class="border-bottom pb-2 mb-2">
+                                <strong>{{ booking.property.title }}</strong>
+                                <br>
+                                <small>{{ booking.client.first_name }} {{ booking.client.last_name }}</small>
+                                <br>
+                                <span class="badge bg-{% if booking.status.name == 'confirmed' %}success{% elif booking.status.name == 'pending' %}warning{% else %}secondary{% endif %}">
+                                    {{ booking.status.name }}
+                                </span>
+                                <small class="text-muted">{{ booking.created_at|date:"d.m.Y H:i" }}</small>
+                            </div>
+                        {% endfor %}
+                        <a href="{% url 'bookings:realtor_bookings' %}" class="btn-2 mt-2">Все бронирования</a>
+                    {% else %}
+                        <p class="text-muted">Нет бронирований</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Последние записи на просмотр -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Последние записи на просмотр</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_viewings %}
+                        {% for viewing in recent_viewings %}
+                            <div class="border-bottom pb-2 mb-2">
+                                <strong>{{ viewing.property.title }}</strong>
+                                <br>
+                                <small>{{ viewing.client.first_name }} {{ viewing.client.last_name }}</small>
+                                <br>
+                                <span class="badge bg-{% if viewing.status.name == 'confirmed' %}success{% elif viewing.status.name == 'pending' %}warning{% else %}secondary{% endif %}">
+                                    {{ viewing.status.name }}
+                                </span>
+                                <small class="text-muted">{{ viewing.viewing_slot.start_time|date:"d.m.Y H:i" }}</small>
+                            </div>
+                        {% endfor %}
+                        <a href="{% url 'bookings:realtor_viewings' %}" class="btn-2 mt-2">Все записи</a>
+                    {% else %}
+                        <p class="text-muted">Нет записей на просмотр</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,116 +1,140 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      {% block title %}
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            {% block title %}
 
-      {% endblock %}
-    </title>
-    <link rel="stylesheet" href="{% static 'bootstrap\css\bootstrap.min.css' %}" />
-    <link rel="stylesheet" href="{% static 'css\base.css' %}" />
-  </head>
-  <body class="d-flex flex-column min-vh-100">
-    <header class="header sticky-top">
-        <div class="header-container d-flex">
-            <navbar class="header-nav pt-4">
-                <ul class="header-list d-flex">
-                    <li>
-                        <a href="{% url 'main:home_page' %}" class="nav-a m-3">Главная</a>
-                    </li>
-                    <li>
-                        <a href="{% url 'main:property_list' %}" class="nav-a m-3">Каталог</a>
-                    </li>
-                </ul>
-            </navbar>
-            <div class="header-logo">
-                <a href="{% url 'main:home_page' %}"><img src="{% static 'img/logo.png' %}" class="logo-nav" alt="" /></a>
-            </div>
-            <div class="header-profile pt-2">
-                <p class="m-2">Профиль</p>
-            {% comment %}
-            {% if user.is_authenticated %}
-                <a href="{% url 'users:profile' %}" class="m-2">Профиль</a>
-            {% else %}
-                <a href="{% url 'users:login' %}" class="m-2">Войти</a>
-            {% endif %}
-            {% endcomment %}
-            </div>
-        </div>
-    </header>
-
-    <div class="container">
-        {% block content %}
-
-        {% endblock %}
-    </div>
-
-    <footer class="footer">
-        <div class="footer-top">
-            <div class="footer-container">
-                <div class="footer-social d-flex">
-                    <span>Оставайтесь с нами в социальных сетях:</span>
-                    <div class="social-links d-flex gap-3">
-                        <a href="#" class="social-link">
-                            <img src="{% static 'img/telegram.png' %}" alt="">
-                        </a>
-                        <a href="#" class="social-link">
-                            <img src="{% static 'img/youtube.png' %}" alt="">
-                        </a>
-                        <a href="#" class="social-link">
-                            <img src="{% static 'img/vk.png' %}" alt="">
-                        </a>
-                        <a href="#" class="social-link">
-                            <img src="{% static 'img/instagram.png' %}" alt="">
-                        </a>
-                    </div>
+            {% endblock %}
+        </title>
+        <link rel="stylesheet" href="{% static 'bootstrap\css\bootstrap.min.css' %}" />
+        <link rel="stylesheet" href="{% static 'css\base.css' %}" />
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+        <header class="header sticky-top">
+            <div class="header-container d-flex">
+                <navbar class="header-nav pt-4">
+                    <ul class="header-list d-flex">
+                        <li>
+                            <a href="{% url 'main:home_page' %}" class="nav-a m-3">Главная</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'main:property_list' %}" class="nav-a m-3">Каталог</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'reviews:all_reviews' %}" class="nav-a m-3">Отзывы</a>
+                        </li>
+                    </ul>
+                </navbar>
+                <div class="header-logo">
+                    <a href="{% url 'main:home_page' %}"><img src="{% static 'img/logo.png' %}" class="logo-nav" alt="" /></a>
+                </div>
+                <div class="header-profile pt-2">
+                    {% if user.is_authenticated %}
+                        <div class="dropdown" style="min-width: 180px !important;">
+                            <button class="profile-btn dropdown-toggle text-decoration-none w-100" type="button" data-bs-toggle="dropdown">
+                                {{ user.first_name }} {{ user.last_name }}
+                                {% if user.realtor_id %}
+                                    <span class="badge bg-success ms-1">Риелтор</span>
+                                {% endif %}
+                            </button>
+                            <ul class="dropdown-menu w-100">
+                                {% if user.client_id %}
+                                    <li><a class="dropdown-item" href="{% url 'users:profile' %}">Профиль</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'bookings:my_activities' %}">Мои активности</a></li>
+                                {% elif user.realtor_id %}
+                                    <li><a class="dropdown-item" href="{% url 'users:profile' %}">Профиль</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'bookings:realtor_dashboard' %}">Дашборд</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'bookings:realtor_properties' %}">Мои объекты</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'bookings:realtor_bookings' %}">Бронирования</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'bookings:realtor_viewings' %}">Просмотры</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'bookings:realtor_slots' %}">Мои слоты</a></li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'users:logout' %}">Выйти</a></li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'users:login' %}" class="nav-a m-3">Войти</a>
+                        <a href="{% url 'users:register' %}" class="nav-a m-3">Регистрация</a>
+                    {% endif %}
                 </div>
             </div>
+        </header>
+
+        <div class="container">
+            {% block content %}
+
+            {% endblock %}
         </div>
 
-        <div class="footer-bottom">
-            <div class="footer-container">
-                <div class="footer-columns d-flex gap-5">
-                    <div class="footer-column">
-                        <h6 class="footer-title">Санкт-Квартирбург</h6>
-                        <p class="footer-text">
-                            "Санкт-Квартибург" — ведущее агентство недвижимости, которое уже более 5 
-                            лет успешно помогает петербуржцам и гостям города находить идеальное жилье 
-                            в Северной столице. Мы превратили сложный процесс покупки и продажи недвижимости 
-                            в комфортное и безопасное путешествие к вашему новому дому.
-                        </p>
-                    </div>
-                    
-                    <div class="footer-column">
-                        <h6 class="footer-title">Навигация</h6>
-                        <nav class="footer-nav d-flex flex-column gap-2">
-                            <a href="{% url 'main:home_page' %}" class="footer-link">Главная</a>
-                            <a href="{% url 'main:property_list' %}" class="footer-link">Каталог</a>
-                            <a href="#" class="footer-link">Профиль</a>
-                        </nav>
-                    </div>
-                    
-                    <div class="footer-column">
-                        <h6 class="footer-title">Контакты</h6>
-                        <div class="contact-info d-flex flex-column gap-2">
-                            <p class="contact-item">
-                                Адрес: Невский пр-кт, д.1, Санкт-Петербург, Россия
-                            </p>
-                            <p class="contact-item">
-                                Email: saintapartburg@mail.ru
-                            </p>
-                            <p class="contact-item">
-                                Тел.: +7 921 123-45-67
-                            </p>
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-container">
+                    <div class="footer-social d-flex">
+                        <span>Оставайтесь с нами в социальных сетях:</span>
+                        <div class="social-links d-flex gap-3">
+                            <a href="#" class="social-link">
+                                <img src="{% static 'img/telegram.png' %}" alt="">
+                            </a>
+                            <a href="#" class="social-link">
+                                <img src="{% static 'img/youtube.png' %}" alt="">
+                            </a>
+                            <a href="#" class="social-link">
+                                <img src="{% static 'img/vk.png' %}" alt="">
+                            </a>
+                            <a href="#" class="social-link">
+                                <img src="{% static 'img/instagram.png' %}" alt="">
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </footer>
 
-    <script src="{% static 'bootstrap\js\bootstrap.bundle.min.js' %}"></script>
-  </body>
+            <div class="footer-bottom">
+                <div class="footer-container">
+                    <div class="footer-columns d-flex gap-5">
+                        <div class="footer-column">
+                            <h6 class="footer-title">Санкт-Квартирбург</h6>
+                            <p class="footer-text">
+                                "Санкт-Квартибург" — ведущее агентство недвижимости, которое уже более 5 
+                                лет успешно помогает петербуржцам и гостям города находить идеальное жилье 
+                                в Северной столице. Мы превратили сложный процесс покупки и продажи недвижимости 
+                                в комфортное и безопасное путешествие к вашему новому дому.
+                            </p>
+                        </div>
+                        
+                        <div class="footer-column">
+                            <h6 class="footer-title">Навигация</h6>
+                            <nav class="footer-nav d-flex flex-column gap-2">
+                                <a href="{% url 'main:home_page' %}" class="footer-link">Главная</a>
+                                <a href="{% url 'main:property_list' %}" class="footer-link">Каталог</a>
+                                <a href="{% url 'users:profile' %}" class="footer-link">Профиль</a>
+                                <a href="{% url 'reviews:all_reviews' %}" class="footer-link">Отзывы</a>
+                            </nav>
+                        </div>
+                        
+                        <div class="footer-column">
+                            <h6 class="footer-title">Контакты</h6>
+                            <div class="contact-info d-flex flex-column gap-2">
+                                <p class="contact-item">
+                                    Адрес: Невский пр-кт, д.1, Санкт-Петербург, Россия
+                                </p>
+                                <p class="contact-item">
+                                    Email: saintapartburg@mail.ru
+                                </p>
+                                <p class="contact-item">
+                                    Тел.: +7 921 123-45-67
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="{% static 'bootstrap\js\bootstrap.bundle.min.js' %}"></script>
+    </body>
 </html>

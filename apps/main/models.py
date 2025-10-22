@@ -1,5 +1,6 @@
 from django.db import models
 from django.urls import reverse
+from apps.users.models import Realtor
 
 
 class District(models.Model):
@@ -92,6 +93,13 @@ class Property(models.Model):
     total_floors = models.IntegerField(verbose_name="Всего этажей")
     primary = models.BooleanField(verbose_name="Первичное", default=True)
     description = models.TextField(blank=True, null=True, verbose_name="Описание")
+    realtor = models.ForeignKey(
+        Realtor,
+        related_name="properties",
+        null=True,
+        on_delete=models.SET_NULL,
+        verbose_name="Риелтор",
+    )
     status = models.ForeignKey(
         PropertyStatus,
         related_name="properties",

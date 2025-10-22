@@ -1,0 +1,62 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Написать отзыв{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Написать отзыв о компании</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ form.rating.label }}</label>
+                            {{ form.rating }}
+                            {% if form.rating.errors %}
+                                <div class="text-danger mt-1">{{ form.rating.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ form.title.label }}</label>
+                            {{ form.title }}
+                            <div class="form-text">Необязательное поле</div>
+                            {% if form.title.errors %}
+                                <div class="text-danger mt-1">{{ form.title.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ form.content.label }}</label>
+                            {{ form.content }}
+                            <div class="form-text">Опишите ваш опыт сотрудничества с компанией</div>
+                            {% if form.content.errors %}
+                                <div class="text-danger mt-1">{{ form.content.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div>
+                            <button type="submit" class="btn-2 w-100 mb-2"></i>Отправить отзыв</button>
+                            <a href="{% url 'reviews:all_reviews' %}" class="btn-2 w-100">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="alert mt-4">
+                <h5 class="mb-2">Важно!</h5>
+                <p class="mb-0">
+                    Все отзывы проходят модерацию перед публикацией. 
+                    После проверки ваш отзыв появится в общем списке.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

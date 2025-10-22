@@ -1,0 +1,51 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Изменение статуса записи - Риелтор{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Изменение статуса записи на просмотр</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert">
+                        <h6>Информация о записи:</h6>
+                        <p class="mb-1"><strong>Объект:</strong> {{ viewing.property.title }}</p>
+                        <p class="mb-1"><strong>Клиент:</strong> {{ viewing.client.first_name }} {{ viewing.client.last_name }}</p>
+                        <p class="mb-1"><strong>Время просмотра:</strong> {{ viewing.viewing_slot.start_time|date:"d.m.Y H:i" }}</p>
+                        {% if viewing.notes %}
+                            <p class="mb-1"><strong>Примечания клиента:</strong> {{ viewing.notes }}</p>
+                        {% endif %}
+                        <p class="mb-0"><strong>Текущий статус:</strong> 
+                            <span class="badge bg-{% if viewing.status.name == 'confirmed' %}success{% elif viewing.status.name == 'pending' %}warning{% elif viewing.status.name == 'cancelled' %}danger{% else %}secondary{% endif %}">
+                                {{ viewing.status.name }}
+                            </span>
+                        </p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.status.id_for_label }}" class="form-label">Новый статус:</label>
+                            {{ form.status }}
+                            {% if form.status.help_text %}
+                                <div class="form-text">{{ form.status.help_text }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex justify-content-around">
+                            <button type="submit" class="btn-2">Обновить статус</button>
+                            <a href="{% url 'bookings:realtor_viewings' %}" class="btn-2">Назад</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Запись на просмотр - {{ property.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Запись на просмотр</h3>
+                    <p class="mb-0">{{ property.title }}</p>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <h5 class="mb-3">Выберите удобное время:</h5>
+                            {% if form.viewing_slot.field.queryset %}
+                                <div class="time-slots">
+                                    {% for slot in form.viewing_slot.field.queryset %}
+                                        <div class="form-check mb-3 p-3 border rounded">
+                                            <input class="form-check-input mt-3" type="radio" 
+                                                   name="viewing_slot" 
+                                                   value="{{ slot.slot_id }}" 
+                                                   id="slot_{{ slot.slot_id }}"
+                                                   required>
+                                            <label class="form-check-label" for="slot_{{ slot.slot_id }}">
+                                                <div>
+                                                    <strong class="fs-5">
+                                                        {{ slot.start_time|date:"H:i" }} - {{ slot.end_time|date:"H:i" }}
+                                                    </strong>
+                                                    <div class="text-muted m-0">
+                                                        {{ slot.start_time|date:"d.m.Y" }}
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="alert">
+                                    На данный момент нет свободных слотов для просмотра.
+                                    Пожалуйста, проверьте позже или свяжитесь с риелтором.
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.comments.label }}</label>
+                            {{ form.comments }}
+                            <div class="form-text">Необязательное поле. Укажите дополнительную информацию, если нужно.</div>
+                        </div>
+                        
+                        {% if form.viewing_slot.field.queryset %}
+                            <button type="submit" class="home-btn w-100">Записаться на просмотр</button>
+                        {% endif %}
+                        <a href="{% url 'main:property_detail' property.property_id %}" class="home-btn w-100 mt-2">Назад к объекту</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

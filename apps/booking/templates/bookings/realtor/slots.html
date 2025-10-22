@@ -1,0 +1,77 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Мои слоты для просмотров - Риелтор{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Мои слоты для просмотров</h2>
+        <div class="d-flex">
+            <a href="{% url 'bookings:create_slot' %}" class="btn-2 me-3">Создать слот</a>
+            <a href="{% url 'bookings:create_bulk_slots' %}" class="btn-2">Массовое создание</a>
+        </div>
+    </div>
+
+    {% if slots %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Объект</th>
+                        <th>Время начала</th>
+                        <th>Время окончания</th>
+                        <th>Статус</th>
+                        <th>Забронирован</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for slot in slots %}
+                        <tr>
+                            <td>
+                                <strong>{{ slot.property.title }}</strong><br>
+                                <small class="text-muted">{{ slot.property.street }}, д.{{ slot.property.house_number }}</small>
+                            </td>
+                            <td>{{ slot.start_time|date:"d.m.Y H:i" }}</td>
+                            <td>{{ slot.end_time|date:"H:i" }}</td>
+                            <td style="min-width: 120px;">
+                                {% if slot.is_available %}
+                                    <span class="badge bg-success">Доступен</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Недоступен</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if slot.is_booked %}
+                                    <span class="badge bg-secondary">Забронирован</span>
+                                {% else %}
+                                    <span class="badge bg-success">Свободен</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="post" action="{% url 'bookings:toggle_slot' slot.slot_id %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-2 w-auto">
+                                        {% if slot.is_available %}Отключить{% else %}Включить{% endif %}
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+            <h4 class="text-muted">У вас пока нет созданных слотов</h4>
+            <p class="text-muted">Создайте слоты для просмотров, чтобы клиенты могли записываться</p>
+            <div class="d-flex justify-content-center">
+                <a href="{% url 'bookings:create_slot' %}" class="btn-2 me-3">Создать слот</a>
+                <a href="{% url 'bookings:create_bulk_slots' %}" class="btn-2">Массовое создание</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
