@@ -59,9 +59,15 @@ def property_detail(request, property_id):
     except PropertyStatus.DoesNotExist:
         similar_properties = Property.objects.none()
 
+    is_favourite = False
+
+    if request.user.is_authenticated and hasattr(request.user, "client_id"):
+        is_favourite = request.user.favourite_set.filter(property=property_obj).exists()
+
     context = {
         "property": property_obj,
         "similar_properties": similar_properties,
+        "is_favourite": is_favourite,
     }
     return render(request, "main/property/detail.html", context)
 

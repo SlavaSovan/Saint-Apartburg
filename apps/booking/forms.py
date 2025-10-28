@@ -113,65 +113,6 @@ class ViewingStatusForm(forms.ModelForm):
         }
 
 
-class RealtorPropertyForm(forms.ModelForm):
-    """Форма для создания/редактирования объектов риелтором"""
-
-    class Meta:
-        model = Property
-        fields = [
-            "title",
-            "description",
-            "price",
-            "district",
-            "street",
-            "house_number",
-            "apart_number",
-            "building_type",
-            "layout_type",
-            "area",
-            "floor",
-            "total_floors",
-            "primary",
-        ]
-        widgets = {
-            "title": forms.TextInput(attrs={"class": "form-control"}),
-            "description": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
-            "price": forms.NumberInput(attrs={"class": "form-control"}),
-            "district": forms.Select(attrs={"class": "form-control"}),
-            "street": forms.TextInput(attrs={"class": "form-control"}),
-            "house_number": forms.TextInput(attrs={"class": "form-control"}),
-            "apart_number": forms.NumberInput(attrs={"class": "form-control"}),
-            "building_type": forms.Select(attrs={"class": "form-control"}),
-            "layout_type": forms.Select(attrs={"class": "form-control"}),
-            "area": forms.NumberInput(attrs={"class": "form-control"}),
-            "floor": forms.NumberInput(attrs={"class": "form-control"}),
-            "total_floors": forms.NumberInput(attrs={"class": "form-control"}),
-            "primary": forms.CheckboxInput(attrs={"class": "form-check-input"}),
-        }
-
-
-class BookingStatusForm(forms.ModelForm):
-    """Форма для изменения статуса бронирования"""
-
-    class Meta:
-        model = Booking
-        fields = ["status"]
-        widgets = {
-            "status": forms.Select(attrs={"class": "form-control"}),
-        }
-
-
-class ViewingStatusForm(forms.ModelForm):
-    """Форма для изменения статуса записи на просмотр"""
-
-    class Meta:
-        model = ViewingAppointment
-        fields = ["status"]
-        widgets = {
-            "status": forms.Select(attrs={"class": "form-control"}),
-        }
-
-
 class ViewingSlotForm(forms.ModelForm):
     class Meta:
         model = ViewingSlot

@@ -15,7 +15,7 @@
             <div class="items">
                 {% for property in properties %}
                     <div class="item">
-                        <a href="{{ property.get_absolute_url }}" class="home-card with-status d-flex flex-column align-items-center text-center">
+                        <div class="home-card with-status d-flex flex-column align-items-center text-center" style="height: 450px;">
                             {% with property.images.first as first_image %}
                                 <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" class="card-img" alt="">
                             {% endwith %}
@@ -25,59 +25,15 @@
                             <span class="badge {% if property.status.status == 'active' %}bg-success{% elif property.status.status == 'booked' %}bg-warning{% else %}bg-danger{% endif %}">
                                 {{ property.status.status }}
                             </span>
-                        </a>
+                            <div class="w-100 ps-2 pe-2">
+                                <a href="{{ property.get_absolute_url }}" class="btn-2 w-100 mt-3">Просмотреть</a>
+                                <a href="{% url 'bookings:realtor_property_edit' property.property_id %}" class="btn-2 w-100 mt-2">Редактировать</a>
+                            </div>
+                        </div>
                     </div>
                 {% endfor %}
             </div>
         </div>
-        {% comment %} <div class="row">
-            {% for property in properties %}
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="card h-100">
-                        {% with property.images.first as first_image %}
-                            <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" 
-                                 class="card-img-top" alt="{{ property.title }}" style="height: 200px; object-fit: cover;">
-                        {% endwith %}
-                        <div class="card-body">
-                            <h5 class="card-title">{{ property.title|truncatechars:30 }}</h5>
-                            <p class="card-text">
-                                <strong>{{ property.price }} ₽</strong><br>
-                                {{ property.area }} м² • {{ property.floor }}/{{ property.total_floors }} этаж
-                            </p>
-                            <p class="card-text">
-                                <small class="text-muted">
-                                    {{ property.street }}, д.{{ property.house_number }}
-                                    {% if property.district %}, {{ property.district.name }}{% endif %}
-                                </small>
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="badge bg-primary me-1">Б: {{ property.bookings_count }}</span>
-                                    <span class="badge bg-warning">П: {{ property.viewings_count }}</span>
-                                </div>
-                                <div class="btn-group">
-                                    <a href="{% url 'main:property_detail' property.property_id %}" 
-                                       class="btn btn-sm btn-outline-primary" target="_blank">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-                                    <a href="{% url 'bookings:realtor_property_edit' property.property_id %}" 
-                                       class="btn btn-sm btn-outline-secondary">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="mt-2">
-                                <span class="badge {% if property.status.status == 'active' %}bg-success{% else %}bg-secondary{% endif %}">
-                                    {{ property.status.status }}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
-        </div> {% endcomment %}
     {% else %}
         <div class="text-center py-5">
             <i class="fas fa-building fa-3x text-muted mb-3"></i>

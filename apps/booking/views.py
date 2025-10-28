@@ -15,9 +15,7 @@ from .models import (
 )
 from .forms import (
     BookingForm,
-    BulkViewingSlotForm,
     ViewingAppointmentForm,
-    ViewingSlotForm,
 )
 
 

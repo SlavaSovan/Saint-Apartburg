@@ -117,7 +117,7 @@
                                         <div class="col-4">
                                             {% with favourite.property.images.first as first_image %}
                                                 <img src="{% if first_image %}{{ first_image.path.url }}{% else %}{% static 'img/noimage.png' %}{% endif %}" 
-                                                     class="img-fluid rounded" alt="{{ favourite.property.title }}">
+                                                     class="img-fluid rounded" style="height: 110px; width: 100px; object-fit: cover;" alt="{{ favourite.property.title }}">
                                             {% endwith %}
                                         </div>
                                         <div class="col-8">

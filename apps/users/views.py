@@ -3,7 +3,6 @@ from django.contrib import messages
 from django.contrib.auth import authenticate
 from django.contrib.auth import login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
-from .models import Client, Realtor
 from .forms import ClientRegistrationForm, LoginForm, ClientEditForm
 
 
