@@ -8,6 +8,7 @@ class BookingStatus(models.Model):
     name = models.CharField(max_length=50, verbose_name="Название статуса", unique=True)
 
     class Meta:
+        db_table: str = "booking_status"
         verbose_name = "Статус бронирования"
         verbose_name_plural = "Статусы бронирований"
 
@@ -38,6 +39,7 @@ class Booking(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 
     class Meta:
+        db_table: str = "booking"
         verbose_name = "Бронирование"
         verbose_name_plural = "Бронирования"
 
@@ -98,6 +100,7 @@ class ViewingSlot(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 
     class Meta:
+        db_table: str = "viewing_slot"
         verbose_name = "Слот для просмотра"
         verbose_name_plural = "Слоты для просмотра"
         ordering = ["start_time"]
@@ -116,6 +119,7 @@ class ViewingStatus(models.Model):
     name = models.CharField(max_length=50, verbose_name="Название статуса", unique=True)
 
     class Meta:
+        db_table: str = "viewing_status"
         verbose_name = "Статус просмотра"
         verbose_name_plural = "Статусы просмотров"
 
@@ -139,6 +143,7 @@ class ViewingAppointment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 
     class Meta:
+        db_table: str = "viewing_appointment"
         verbose_name = "Запись на просмотр"
         verbose_name_plural = "Записи на просмотр"
 
@@ -172,6 +177,7 @@ class Favourite(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 
     class Meta:
+        db_table: str = "favorite"
         verbose_name = "Избранное"
         verbose_name_plural = "Избранные"
         unique_together = ["client", "property"]

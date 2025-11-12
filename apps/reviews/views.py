@@ -14,7 +14,7 @@ def all_reviews(request):
     """Страница со всеми отзывами о компании"""
     reviews = Review.objects.filter(is_approved=True).select_related("client")
 
-    review_filter = ReviewFilter(request.GET, queryset=reviews, request=request)
+    review_filter = ReviewFilter(request.GET, reviews, request=request)
     filtered_reviews = review_filter.qs
 
     total_reviews = Review.objects.filter(is_approved=True).count()

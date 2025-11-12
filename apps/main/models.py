@@ -9,6 +9,7 @@ class District(models.Model):
     name = models.CharField(max_length=50, verbose_name="Название района", unique=True)
 
     class Meta:
+        db_table: str = "district"
         verbose_name = "Район"
         verbose_name_plural = "Районы"
 
@@ -24,6 +25,7 @@ class BuildingType(models.Model):
     )
 
     class Meta:
+        db_table: str = "building_type"
         verbose_name = "Тип здания"
         verbose_name_plural = "Типы зданий"
 
@@ -39,6 +41,7 @@ class LayoutType(models.Model):
     )
 
     class Meta:
+        db_table: str = "layout_type"
         verbose_name = "Тип планировки"
         verbose_name_plural = "Типы планировок"
 
@@ -52,6 +55,7 @@ class PropertyStatus(models.Model):
     status = models.CharField(max_length=20, verbose_name="Статус", unique=True)
 
     class Meta:
+        db_table: str = "property_status"
         verbose_name = "Статус объекта"
         verbose_name_plural = "Статусы объектов"
 
@@ -110,6 +114,7 @@ class Property(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
+        db_table: str = "property"
         verbose_name = "Объект недвижимости"
         verbose_name_plural = "Объекты недвижимости"
         ordering = ["-created_at"]
@@ -144,6 +149,7 @@ class PropertyImage(models.Model):
     order = models.IntegerField(default=0, verbose_name="Порядковый номер")
 
     class Meta:
+        db_table: str = "property_image"
         verbose_name = "Изображение объекта"
         verbose_name_plural = "Изображения объектов"
         ordering = ["property_id", "order"]
@@ -165,6 +171,7 @@ class PropertyDocument(models.Model):
     )
 
     class Meta:
+        db_table: str = "property_document"
         verbose_name = "Документ объекта"
         verbose_name_plural = "Документы объектов"
         ordering = ["property_id"]

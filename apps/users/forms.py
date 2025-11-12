@@ -56,7 +56,6 @@ class ClientRegistrationForm(forms.Form):
             last_name=self.cleaned_data["last_name"],
             email=self.cleaned_data["email"],
             phone_number=self.cleaned_data["phone_number"],
-            # image можно добавить если нужно
         )
         user.set_password(self.cleaned_data["password"])
         user.save()

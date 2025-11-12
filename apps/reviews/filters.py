@@ -26,22 +26,31 @@ class ReviewFilter(django_filters.FilterSet):
         model = Review
         fields = ["ordering"]
 
-    def filter_my_reviews(self, queryset, name, value):
-        if (
-            value
-            and hasattr(self, "request")
-            and self.request is not None
-            and hasattr(self.request, "user")
-            and self.request.user.is_authenticated
-        ):
-            try:
-                if hasattr(self.request.user, "client_id"):
-                    user = self.request.user
-                return queryset.filter(client=user)
-            except Exception:
-                return queryset
-        return queryset
-
     def __init__(self, *args, **kwargs):
-        self.request = kwargs.pop("request", None)
+        request = kwargs.pop("request", None)
         super().__init__(*args, **kwargs)
+
+        def filter_my_reviews(queryset, name, value):
+            print(f"DEBUG: request={request}")
+
+            if not value:
+                return queryset
+
+            if request is None:
+                return queryset
+
+            if not request.user.is_authenticated:
+                return queryset
+
+            user = request.user
+            if not hasattr(user, "client_id"):
+                return queryset
+
+            return queryset.filter(client_id=user.client_id)
+
+        self.filters["my_reviews"].method = filter_my_reviews
+
+    my_reviews = django_filters.BooleanFilter(
+        label="Только мои отзывы",
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+    )
